@@ -1,0 +1,101 @@
+:root {
+  --ground: #0c0b09;
+  --text: #ece6d8;
+  --quiet-text: #a39b8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: "Avenir Next", Avenir, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: fixed;
+  touch-action: manipulation;
+  width: 100%;
+}
+
+.still-mark {
+  left: 50%;
+  position: fixed;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(44vw, max(128px, 12.5vh));
+}
+
+footer {
+  align-items: center;
+  bottom: 0;
+  display: grid;
+  gap: 8px 24px;
+  grid-template-columns: 1fr auto 1fr;
+  left: 0;
+  padding: 0 max(32px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left));
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+}
+
+h1,
+p {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0;
+}
+
+p {
+  color: var(--quiet-text);
+  text-align: right;
+}
+
+a {
+  margin: -8px;
+  opacity: 0.6;
+  padding: 8px;
+  pointer-events: auto;
+  transition: opacity 0.2s;
+}
+
+a:hover,
+a:focus-visible {
+  opacity: 1;
+}
+
+a img {
+  display: block;
+  height: 16px;
+  width: auto;
+}
+
+@media (max-width: 560px) {
+  footer {
+    grid-template-columns: 1fr auto;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  p {
+    grid-row: 2;
+    text-align: left;
+  }
+
+  a {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
